@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EV">
-  <rect width="64" height="64" fill="#123f33"/>
-  <path d="M14 15h26v8H23v8h15v8H23v9h18v8H14V15Z" fill="#f5f3ee"/>
-  <path d="m39 15 7 24 7-24h9L51 49H41L30 15h9Z" fill="#e55b2d"/>
+  <style>.tile{fill:#0a0a0a}.ink{fill:#fff}@media (prefers-color-scheme:dark){.tile{fill:#fff}.ink{fill:#0a0a0a}}</style>
+  <rect class="tile" width="64" height="64" rx="15"/>
+  <path class="ink" d="M10 18H26V24.5H17.5V28.75H24.5V35.25H17.5V39.5H26V46H10ZM28 18H36L41 36.4L46 18H54L45.2 46H36.8Z"/>
 </svg>

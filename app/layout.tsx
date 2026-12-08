@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: publicAsset('/favicon.svg'), type: 'image/svg+xml' }],
-    shortcut: publicAsset('/favicon.svg'),
-    apple: publicAsset('/favicon.svg'),
+    shortcut: publicAsset('/favicon.ico'),
+    apple: publicAsset('/apple-touch-icon.png'),
   },
 };
 
