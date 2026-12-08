@@ -22,14 +22,18 @@ function ProjectLinks({ project }: { project: Project }) {
     <div className="project-links">
       {project.liveUrl ? (
         <a href={project.liveUrl} target="_blank" rel="noreferrer">
-          Live demo <ArrowUpRight aria-hidden="true" />
+          {project.liveLabel ?? 'Live demo'} <ArrowUpRight aria-hidden="true" />
         </a>
       ) : (
         <span className="project-no-demo">No public web demo</span>
       )}
-      <a href={project.sourceUrl} target="_blank" rel="noreferrer">
-        {project.sourceLabel ?? 'Source'} <Code2 aria-hidden="true" />
-      </a>
+      {project.sourceUrl ? (
+        <a href={project.sourceUrl} target="_blank" rel="noreferrer">
+          {project.sourceLabel ?? 'Source'} <Code2 aria-hidden="true" />
+        </a>
+      ) : (
+        <span className="project-no-demo">Private client repository</span>
+      )}
     </div>
   );
 }
@@ -222,10 +226,10 @@ export function ProjectShowcase() {
       </div>
 
       <section className="project-experience" aria-labelledby="project-experience-title">
-        <h3 id="project-experience-title">Project experience</h3>
+        <h3 id="project-experience-title">Freelance and project experience</h3>
         {projects.filter((project) => project.experiencePeriod).map((project) => (
           <article key={project.id}>
-            <p className="case-label">{project.experiencePeriod} · Personal project</p>
+            <p className="case-label">{project.experiencePeriod} · {project.engagement}</p>
             <h4>{project.name}</h4>
             <p>{project.role}. {project.status}.</p>
             <ProjectLinks project={project} />

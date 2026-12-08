@@ -45,22 +45,27 @@ for (const match of html.matchAll(/<div class="technology-group"[^>]*>([\s\S]*?)
   const title = plain(required(block.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1], 'technology group title'));
   const description = plain(required(block.match(/<h3[^>]*>.*?<\/h3><p>(.*?)<\/p>/)?.[1], `${title} description`));
   const skills = [];
-  for (const item of block.matchAll(/<a class="technology-card" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
-    const icon = basename(required(item[2].match(/src="assets\/tech\/([^"/]+\.svg)"/)?.[1], 'technology icon'));
+  for (const item of block.matchAll(/<a class="technology-card" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
+    const [, href, attributes, content] = item;
+    const icon = basename(required(content.match(/src="assets\/tech\/([^"/]+\.svg)"/)?.[1], 'technology icon'));
     const iconSource = join(source, 'assets', 'tech', icon);
     const svg = await readFile(iconSource, 'utf8');
     if (/<script|<foreignObject|\bon\w+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg)) throw new Error(`Unsafe SVG: ${icon}`);
-    const repo = repositories[basename(decode(item[1]))];
-    if (!repo && !item[1].startsWith('https://github.com/ProgJosh') && !item[1].startsWith('#')) {
-      throw new Error(`Add a verified repository mapping before syncing ${item[1]}.`);
+    const repo = repositories[basename(decode(href))];
+    if (!repo && !href.startsWith('https://github.com/ProgJosh') && !href.startsWith('#')) {
+      throw new Error(`Add a verified repository mapping before syncing ${href}.`);
     }
     const sourceUrl = repo ? `https://github.com/ProgJosh/${repo}`
-      : item[1].startsWith('https://github.com/') ? item[1]
+      : href.startsWith('https://github.com/') ? href
         : 'https://github.com/ProgJosh/Portfolio';
+    // Each card names its evidence in the accessible label: "Technology — Evidence".
+    const name = plain(required(content.match(/<strong>(.*?)<\/strong>/)?.[1], 'technology name'));
+    const label = decode(required(attributes.match(/aria-label="([^"]+)"/)?.[1], `${name} label`));
+    const evidence = required(label.split(' — ')[1]?.trim(), `${name} evidence`);
     skills.push({
-      name: plain(required(item[2].match(/<strong>(.*?)<\/strong>/)?.[1], 'technology name')),
+      name,
       icon: `/tech/${icon}`,
-      evidence: plain(required(item[2].match(/<small>(.*?)<\/small>/)?.[1], 'technology evidence')).replace(/\s*↗$/, '').replace(/^This portfolio$/, 'Freelance portfolio'),
+      evidence: evidence.replace(/^This portfolio$/, 'Freelance portfolio'),
       sourceUrl,
     });
     assets.push([iconSource, join(root, 'public', 'tech', icon)]);

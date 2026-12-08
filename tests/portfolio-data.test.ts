@@ -16,11 +16,18 @@ describe('portfolio data integrity', () => {
 
   it('keeps project media and public links valid', () => {
     for (const project of projects) {
-      expect(project.sourceUrl).toMatch(/^https:\/\/github\.com\/ProgJosh\//);
+      // Client work can live in a private repository, so a source link is optional.
+      if (project.sourceUrl) expect(project.sourceUrl).toMatch(/^https:\/\/github\.com\/ProgJosh\//);
       if (project.liveUrl) expect(project.liveUrl).toMatch(/^https:\/\//);
       expect(existsSync(join(process.cwd(), 'public', project.image.replace(publicAsset('/'), '')))).toBe(true);
       expect(project.technologies.length).toBeGreaterThan(2);
     }
+  });
+
+  it('leads with the Joie Official client website and never links its private repository', () => {
+    expect(projects[0]).toMatchObject({ id: 'joie-official', liveUrl: 'https://joieofficial.com/', engagement: 'Freelance client project' });
+    expect(projects[0].sourceUrl).toBeUndefined();
+    expect(projects[0].status).toMatch(/payment setup/);
   });
 
   it('keeps verified identity links fully configured', () => {

@@ -1,15 +1,22 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from 'react';
+import { ArrowDownRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { identity, navigation } from '@/lib/portfolio-data';
+
+// sessionStorage does not change from outside this component, so there is nothing to subscribe to.
+const subscribeToNothing = () => () => {};
+const wasPromoDismissed = () => sessionStorage.getItem('promo-dismissed') === '1';
 
 export function SiteNavigation() {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [promoClosed, setPromoClosed] = useState(false);
+  const dismissedEarlier = useSyncExternalStore(subscribeToNothing, wasPromoDismissed, () => false);
+  const promoOpen = !promoClosed && !dismissedEarlier;
   const menuRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const activeScrollTarget = useRef<string | null>(null);
@@ -99,6 +106,11 @@ export function SiteNavigation() {
     };
   }, []);
 
+  const dismissPromo = () => {
+    setPromoClosed(true);
+    sessionStorage.setItem('promo-dismissed', '1');
+  };
+
   useEffect(() => {
     if (!isOpen) return;
     menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
@@ -113,42 +125,57 @@ export function SiteNavigation() {
   }, [isOpen]);
 
   return (
-    <header className="site-header" data-scrolled={isScrolled}>
-      <a className="brand" href="#home" aria-label={`${identity.name} — home`} onClick={(event) => handleNavigationClick(event, 'home')}>
-        <span className="brand-mark" aria-hidden="true">EV</span>
-        <span>{identity.name}</span>
-      </a>
-
-      <nav ref={menuRef} id="primary-navigation" aria-label="Primary navigation" className="site-nav" data-open={isOpen}>
-        {navigation.map((item) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            aria-current={activeSection === item.id ? 'location' : undefined}
-            onClick={(event) => handleNavigationClick(event, item.id)}
-          >
-            {item.label}
+    <>
+      {promoOpen && (
+        <div className="promo">
+          <p className="promo-main">
+            <span className="promo-text"><b>Joie Official</b> <span>is live, my latest freelance client website</span></span>
+            <span className="promo-pill">New</span>
+            <a className="promo-cta" href="https://joieofficial.com/" target="_blank" rel="noopener noreferrer">Visit site →</a>
+          </p>
+          <button className="promo-dismiss" type="button" aria-label="Dismiss announcement" onClick={dismissPromo}>×</button>
+        </div>
+      )}
+      <header className="site-header" data-scrolled={isScrolled} data-promo={promoOpen}>
+        <div className="glass glass-brand">
+          <a className="brand" href="#home" aria-label={`${identity.name} — home`} onClick={(event) => handleNavigationClick(event, 'home')}>
+            <span className="brand-mark" aria-hidden="true">EV</span>
+            <span className="brand-name">{identity.name}</span>
           </a>
-        ))}
-      </nav>
 
-      <div className="header-actions">
-        <ThemeToggle />
-        <Button
-          ref={toggleRef}
-          className="menu-toggle"
-          variant="ghost"
-          size="icon-lg"
-          type="button"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={isOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setIsOpen((current) => !current)}
-        >
-          {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
-      </div>
-    </header>
+          <nav ref={menuRef} id="primary-navigation" aria-label="Primary navigation" className="site-nav" data-open={isOpen}>
+            {navigation.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={activeSection === item.id ? 'location' : undefined}
+                onClick={(event) => handleNavigationClick(event, item.id)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className="glass header-actions">
+          <ThemeToggle />
+          <a className="nav-resume" href={identity.resume} download>Résumé <ArrowDownRight aria-hidden="true" /></a>
+          <Button
+            ref={toggleRef}
+            className="menu-toggle"
+            variant="ghost"
+            size="icon-lg"
+            type="button"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setIsOpen((current) => !current)}
+          >
+            {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
+        </div>
+      </header>
+    </>
   );
 }
 
@@ -173,7 +200,7 @@ export function RevealController() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' },
     );
     elements.forEach((element) => observer.observe(element));
     return () => {

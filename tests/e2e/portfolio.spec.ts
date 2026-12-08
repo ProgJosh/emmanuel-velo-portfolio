@@ -39,7 +39,7 @@ test('desktop navigation, project orbit, detail dialog, and metadata work', asyn
   await page.getByRole('button', { name: 'Close' }).click();
 
   await page.getByRole('button', { name: 'Commerce' }).click();
-  await expect(page.locator('.orbit-selector')).toHaveCount(2);
+  await expect(page.locator('.orbit-selector')).toHaveCount(3);
 
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\.png$/);
@@ -90,8 +90,24 @@ test('AI skill tags in the skills section jump to the AI tools section', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });
 
-test('BakeSmart 2D leads the projects as the latest client work', async ({ page }) => {
+test('Joie Official leads the projects as the latest freelance client work', async ({ page }) => {
   await page.locator('#projects').scrollIntoViewIfNeeded();
+  const card = page.locator('.orbit-project');
+  await expect(card.locator('h3')).toHaveText('Joie Official');
+  await expect(card.getByRole('link', { name: /Visit website/ })).toHaveAttribute('href', 'https://joieofficial.com/');
+  await expect(card).toContainText('Private client repository');
+  await expect(card.getByRole('link', { name: 'Source' })).toHaveCount(0);
+  await card.getByRole('button', { name: 'View Project Details' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Joie Official', exact: true })).toBeVisible();
+  await expect(dialog).toContainText('payment setup');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('#latest-work').getByRole('link', { name: /joieofficial\.com|Visit/ }).first()).toHaveAttribute('href', 'https://joieofficial.com/');
+});
+
+test('BakeSmart 2D keeps its prototype source and live demo', async ({ page }) => {
+  await page.locator('#projects').scrollIntoViewIfNeeded();
+  await page.locator('.orbit-selector').filter({ hasText: 'BakeSmart 2D' }).click();
   await expect(page.locator('.orbit-project h3')).toHaveText('BakeSmart 2D');
   await page.locator('.orbit-project').getByRole('button', { name: 'View Project Details' }).click();
   const dialog = page.getByRole('dialog');
@@ -100,6 +116,25 @@ test('BakeSmart 2D leads the projects as the latest client work', async ({ page 
   await expect(dialog.getByRole('link', { name: /Prototype source/ })).toHaveAttribute('href', 'https://github.com/ProgJosh/BakeSmart2D');
   await expect(dialog.getByRole('link', { name: /Live demo/ })).toHaveAttribute('href', 'https://joshvelo.vercel.app/play/bakesmart/');
   await page.getByRole('button', { name: 'Close' }).click();
+});
+
+test('announcement links to Joie Official and stays dismissed for the visit', async ({ page }) => {
+  const promo = page.locator('.promo');
+  await expect(promo.getByRole('link', { name: /Visit site/ })).toHaveAttribute('href', 'https://joieofficial.com/');
+  await promo.getByRole('button', { name: 'Dismiss announcement' }).click();
+  await expect(promo).toHaveCount(0);
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await expect(promo).toHaveCount(0);
+});
+
+test('latest client feedback shows the message and an English translation', async ({ page, request }) => {
+  const section = page.locator('#client-feedback');
+  await section.scrollIntoViewIfNeeded();
+  const shot = section.getByRole('img', { name: /Thank u so much po sir/ });
+  await expect(shot).toBeVisible();
+  expect((await request.get((await shot.getAttribute('src'))!)).status()).toBe(200);
+  await expect(section).toContainText('I’ll recommend you');
 });
 
 test('contact section offers direct, usable links', async ({ page }) => {

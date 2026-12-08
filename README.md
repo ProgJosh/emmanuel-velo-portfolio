@@ -4,9 +4,10 @@ A professional, responsive portfolio for Emmanuel Josh Velo, presenting verified
 
 ## Included
 
-- Sticky desktop and mobile navigation with active-section state
-- Responsive hero, about, selected projects, technical skills, contact, and footer sections
-- Seven evidence-based case studies, including Alumni Gallery and the current Alder & Tide booking project
+- Floating desktop and mobile navigation with active-section state, a dismissible announcement for the latest client site, and a fixed contact dock
+- Responsive hero, about, latest freelance project, client feedback, selected projects, technical skills, contact, and footer sections
+- Nine evidence-based case studies, led by the Joie Official client website (https://joieofficial.com/)
+- Light and dark themes, with Inter loaded from Google Fonts and a system font fallback
 - Local technology logos with readable names and repository evidence, matching the freelance portfolio
 - Desktop orbital project explorer with a conventional responsive grid fallback
 - AI-assisted development section listing the coding agents used in project work and upskilling, each tied to a repository or workspace trace
@@ -32,7 +33,7 @@ Open the local URL printed by the development server, normally `http://localhost
 
 Contact URLs live in `lib/portfolio-data.ts`. WhatsApp and Viber use the number already published in the freelance portfolio. Set `identity.instagram` to your verified Instagram profile URL to show its link in Contact and the footer; until then it stays hidden rather than pointing to a guessed account.
 
-The corporate portfolio keeps its own recruiter-focused writing, navigation, contact links, and resume. It does not copy freelance pricing, services, or client testimonials.
+The corporate portfolio keeps its own recruiter-focused writing, navigation, contact links, and resume. It does not copy freelance pricing or services. The one client message it shows is in the Client feedback section.
 
 With the freelance `Portfolio` folder beside this repository, run:
 
@@ -41,11 +42,17 @@ npm run sync:portfolio
 npm run sync:check
 ```
 
-The sync imports the Alumni Gallery and Alder & Tide names, demo links, optimized screenshots, and technology groups from the freelance homepage into `lib/freelance-snapshot.json`. It copies the SVG logos and their Devicon license locally, so the deployed site needs no icon CDN or access to the other folder. A different source folder can be provided with `npm run sync:portfolio -- "C:\path\to\Portfolio"`.
+The sync imports the Alumni Gallery and Alder & Tide names, demo links, optimized screenshots, and technology groups from the freelance homepage into `lib/freelance-snapshot.json`. Each technology's evidence comes from the `aria-label` on its card (`Name — Evidence`). It copies the SVG logos and their Devicon license locally, so the deployed site needs no icon CDN or access to the other folder. A different source folder can be provided with `npm run sync:portfolio -- "C:\path\to\Portfolio"`.
 
 Review the resulting Git diff before committing. The script fails if the expected HTML structure changes; it never modifies the freelance portfolio or deploys either site. It refreshes these two tracked projects and technology groups, but does not automatically discover new projects or rewrite technical claims. Add new case studies and review changed project responsibilities, stacks, test results, and production limits in `lib/portfolio-data.ts` when the underlying apps change. Alder & Tide replaces the earlier BookSync entry because both refer to the same booking repository and live URL.
 
 Verified sources: `Portfolio/index.html`, its Alumni and Alder detail pages, and the local Alumni Gallery, Booking System, and Vertex Legacy manifests/documentation. Newer Next.js, NestJS, PostgreSQL, and Prisma skills are supported by Vertex Legacy; they link directly to its repository without copying financial or client claims into this portfolio.
+
+## Client work
+
+The Joie Official entry in `lib/portfolio-data.ts` has no `sourceUrl` because the client's repository is private; a project without one shows "Private client repository" instead of a source link. Its status says that online ordering opens once the shop's payment setup is complete, so update that line in the data, in `app/page.tsx`, and in the freelance portfolio when ordering goes live.
+
+`public/project-images/joie-feedback.webp` is the client's message with their name and profile photo cropped out. The English translation beside it is ours, not the client's, and is labelled "In English".
 
 ## Analytics
 

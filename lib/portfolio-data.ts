@@ -18,8 +18,13 @@ export type Project = {
   imagePosition?: string;
   detailImage?: { src: string; alt: string };
   experiencePeriod?: string;
+  // Shown beside the period in the project experience list.
+  engagement?: string;
   liveUrl?: string;
-  sourceUrl: string;
+  // Shown instead of "Live demo" when the link is a real website rather than a demo.
+  liveLabel?: string;
+  // Omitted when the repository is private client work.
+  sourceUrl?: string;
   // Shown instead of "Source" when the public repository is not the shipped product.
   sourceLabel?: string;
   targetUsers: string;
@@ -103,6 +108,34 @@ export const navigation = [
 
 export const projects: Project[] = [
   {
+    id: 'joie-official',
+    name: 'Joie Official',
+    category: 'Dress rental website · Freelance client project',
+    filter: 'Commerce',
+    summary: 'A freelance client website for an occasion-wear rental closet in Antipolo, with a catalog, date availability, customer accounts, and an owner dashboard.',
+    problem: 'Give a dress-rental shop an online closet where each piece, which exists only once, cannot be promised to two customers for the same dates.',
+    role: 'Freelance full-stack development: storefront, rental rules, accounts, owner dashboard, and deployment',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Hono', 'Zod', 'Cloudflare Workers', 'R2', 'Supabase', 'Resend'],
+    features: ['Catalog and product pages with 3, 6, and 9-day rates', 'Date availability that prevents double booking', 'Cart for up to three pieces with a 60-minute hold', 'Private receipt upload with owner verification', 'Owner dashboard, phone alerts, and return reminders'],
+    challenge: 'Two customers can want the same single dress for overlapping dates, and manual bank or e-wallet payment means an order is not confirmed the moment it is placed.',
+    approach: 'I kept the rental rules in the database and the Worker API, held chosen dates for a limited time, and made owner verification of the private receipt the step that confirms payment.',
+    status: 'Website live · online ordering opens once the shop’s payment setup is complete',
+    experiencePeriod: 'Dec 2026 – present',
+    engagement: 'Freelance client project',
+    image: publicAsset('/project-images/joie-home.webp'),
+    imageAlt: 'Joie Official homepage with the headline Own the moment, rent the dress',
+    detailImage: { src: publicAsset('/project-images/joie-closet.webp'), alt: 'Joie Official dress catalog with category filters and four dresses' },
+    imagePosition: 'center top',
+    liveUrl: 'https://joieofficial.com/',
+    liveLabel: 'Visit website',
+    targetUsers: 'People renting dresses for occasions, and the shop owner managing pieces and orders',
+    responsibilities: ['Built the React storefront and owner dashboard', 'Implemented the Hono API, validation, and rental rules', 'Set up the database, sign-in, and private file storage', 'Added email, push, and in-site notices and deployed the site'],
+    decisions: ['Prevented overlapping bookings in the database, not only in the interface', 'Kept payment receipts in private storage', 'Left online ordering switched off until the shop’s payment setup is ready', 'Kept the client repository private'],
+    testing: 'The Node test runner covers sign-in, catalog, payment, rental, and Worker behavior. SQL tests check row-level security, checkout, and payment rules, with a script for competing rentals.',
+    outcome: 'A live public storefront at joieofficial.com, with the rental and owner workflows built and awaiting the shop’s payment setup before online ordering opens.',
+    lessons: 'Rental software depends on date and ownership rules as much as on how the catalog looks.',
+  },
+  {
     id: 'bakesmart2d',
     name: 'BakeSmart 2D',
     category: 'Educational story game · Windows & Android',
@@ -166,6 +199,7 @@ export const projects: Project[] = [
     approach: 'The Hono API checks organization membership and roles before reading or changing fleet records.',
     status: 'Frontend preview · Backend in development',
     experiencePeriod: 'Nov 2026 – present',
+    engagement: 'Personal project',
     image: publicAsset('/projects/fleetora-landing.webp'),
     imageAlt: 'Fleetora landing page for freight and last-mile delivery teams',
     detailImage: { src: publicAsset('/projects/fleetora-login.webp'), alt: 'Fleetora sign-in screen with the fleet operations overview beside the account form' },
