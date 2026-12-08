@@ -52,7 +52,7 @@ Verified sources: `Portfolio/index.html`, its Alumni and Alder detail pages, and
 
 The Joie Official entry in `lib/portfolio-data.ts` has no `sourceUrl` because the client's repository is private; a project without one shows "Private client repository" instead of a source link. Its status says that online ordering opens once the shop's payment setup is complete, so update that line in the data, in `app/page.tsx`, and in the freelance portfolio when ordering goes live.
 
-`public/project-images/joie-feedback.webp` is the client's message with their name and profile photo cropped out. The English translation beside it is ours, not the client's, and is labelled "In English".
+The Client feedback section quotes the Joie Official client's message as text, with only light punctuation and one spelling fix, and leaves out their name and photo. The English translation beside it is ours, not the client's, and is labelled "In English".
 
 ## Analytics
 

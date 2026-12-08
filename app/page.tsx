@@ -161,12 +161,13 @@ export default function Home() {
           <section className="wrap card feedback-card" id="client-feedback" aria-labelledby="feedback-title" data-reveal>
             <p className="eyebrow">Client feedback</p>
             <h2 id="feedback-title">What my latest client <mark>said</mark></h2>
-            <figure>
+            <figure className="quote-card">
+              <span className="quote-mark" aria-hidden="true">“</span>
               <blockquote>
-                <Image src={publicAsset('/project-images/joie-feedback.webp')} alt="Thank u so much po sir dami ko chinat nung una about websute buti kayo napili ko natuwa ako lagi po ako nakakakuha update sa inyo bilis din po natapos ng web reco ko po kayo soon sa mga mag aask sakin 🙏" lang="fil" width={544} height={185} />
-                <p><span>In English</span>“Thank you so much, sir. I messaged a lot of people about a website at first, and I’m glad I chose you. I was happy that I always got updates from you, and the website was finished quickly too. I’ll recommend you to people who ask me.”</p>
+                <p lang="fil">Thank u so much po sir, dami ko chinat nung una about website, buti kayo napili ko. Natuwa ako lagi po ako nakakakuha update sa inyo, bilis din po natapos ng web. Reco ko po kayo soon sa mga mag-aask sakin. 🙏</p>
+                <p className="quote-translation"><span>In English</span>Thank you so much, sir. I messaged a lot of people about a website at first, and I’m glad I chose you. I was happy that I always got updates from you, and the website was finished quickly too. I’ll recommend you to people who ask me.</p>
               </blockquote>
-              <figcaption>Joie Official client · screenshot of their message, name and photo left out</figcaption>
+              <figcaption><span className="quote-av" aria-hidden="true">J</span><span><strong>Joie Official</strong>Dress rental client · Antipolo · name kept private</span></figcaption>
             </figure>
           </section>
 

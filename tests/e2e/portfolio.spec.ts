@@ -128,13 +128,12 @@ test('announcement links to Joie Official and stays dismissed for the visit', as
   await expect(promo).toHaveCount(0);
 });
 
-test('latest client feedback shows the message and an English translation', async ({ page, request }) => {
+test('latest client feedback shows the message and an English translation', async ({ page }) => {
   const section = page.locator('#client-feedback');
   await section.scrollIntoViewIfNeeded();
-  const shot = section.getByRole('img', { name: /Thank u so much po sir/ });
-  await expect(shot).toBeVisible();
-  expect((await request.get((await shot.getAttribute('src'))!)).status()).toBe(200);
+  await expect(section.locator('blockquote')).toContainText('Thank u so much po sir');
   await expect(section).toContainText('I’ll recommend you');
+  await expect(section.locator('img')).toHaveCount(0);
 });
 
 test('contact section offers direct, usable links', async ({ page }) => {
