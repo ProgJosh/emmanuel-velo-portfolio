@@ -122,9 +122,13 @@ test('BakeSmart 2D keeps its prototype source and live demo', async ({ page }) =
 test('every project says whether it was client or personal work', async ({ page }) => {
   await expect(page.locator('.promo')).toHaveCount(0);
   await page.locator('#projects').scrollIntoViewIfNeeded();
+  // On desktop the orbit is what shows, so each name button carries its origin too.
+  await expect(page.locator('.orbit-selector').filter({ hasText: 'Properties Management Portal' })).toContainText('Capstone project');
+  await expect(page.locator('.orbit-selector small')).toHaveCount(9);
   const badges = page.locator('.project-grid .project-engagement');
-  await expect(badges).toHaveCount(8);
+  await expect(badges).toHaveCount(9);
   await expect(badges.filter({ hasText: 'Client project' })).toHaveCount(2);
+  await expect(badges.filter({ hasText: 'Capstone project' })).toHaveCount(1);
 });
 
 test('the page carries no client testimonial and no chat widget', async ({ page }) => {

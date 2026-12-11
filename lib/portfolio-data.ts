@@ -331,6 +331,7 @@ export const projects: Project[] = [
     challenge: 'The system connects role permissions, property records, bookings, leases, identity requirements, and external payment behavior.',
     approach: 'I used Laravel MVC, Livewire interactions, relational data modeling, Jetstream/Sanctum foundations, and server-managed Stripe integration.',
     status: 'Working full-stack project · deployment depends on configured services',
+    engagement: 'Capstone project',
     image: publicAsset('/project-images/properties-portal.jpg'),
     imageAlt: 'Properties Management Portal showing rental search and apartment listing cards',
     liveUrl: 'https://properties-management-portal.vercel.app/',

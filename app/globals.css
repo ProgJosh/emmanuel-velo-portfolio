@@ -242,6 +242,8 @@ section[id] { scroll-margin-top: 82px; }
 .orbit-selector[data-active='true'], .orbit-selector[data-active='true']:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
 .orbit-selector > span { color: var(--orange); font: 700 10.5px/1 var(--font-geist-mono); }
 .orbit-selector strong { font-size: 13px; line-height: 1.2; }
+.orbit-selector small { grid-column: 2; margin-top: -6px; color: var(--muted-foreground); font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+.orbit-selector[data-active='true'] small { color: inherit; opacity: .72; }
 .orbit-project { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(500px, 44%); transform: translate(-50%, -50%); overflow: hidden; padding: 10px 10px 0; border: 1px solid var(--border); border-radius: 24px; background: var(--card); box-shadow: 0 24px 60px rgb(0 0 0 / .12); animation: project-enter .42s ease both; }
 @keyframes project-enter { from { opacity: 0; transform: translate(-50%, -48%) scale(.985); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .orbit-project-media { position: relative; height: 220px; overflow: hidden; border-radius: 16px; background: var(--cream); }

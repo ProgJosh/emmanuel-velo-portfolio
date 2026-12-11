@@ -20,7 +20,7 @@ type ProjectFilter = (typeof filters)[number];
 function EngagementBadge({ project }: { project: Project }) {
   if (!project.engagement) return null;
   return (
-    <span className="project-engagement" data-kind={project.engagement === 'Client project' ? 'client' : 'personal'}>
+    <span className="project-engagement" data-kind={project.engagement.split(' ')[0].toLowerCase()}>
       {project.engagement}
     </span>
   );
@@ -184,6 +184,7 @@ export function ProjectShowcase() {
             >
               <span>{String(index + 1).padStart(2, '0')}</span>
               <strong>{project.name}</strong>
+              {project.engagement && <small>{project.engagement}</small>}
             </Button>
           );
         })}
