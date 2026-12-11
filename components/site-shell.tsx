@@ -1,22 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { ArrowDownRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { identity, navigation } from '@/lib/portfolio-data';
 
-// sessionStorage does not change from outside this component, so there is nothing to subscribe to.
-const subscribeToNothing = () => () => {};
-const wasPromoDismissed = () => sessionStorage.getItem('promo-dismissed') === '1';
-
 export function SiteNavigation() {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [promoClosed, setPromoClosed] = useState(false);
-  const dismissedEarlier = useSyncExternalStore(subscribeToNothing, wasPromoDismissed, () => false);
-  const promoOpen = !promoClosed && !dismissedEarlier;
   const menuRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const activeScrollTarget = useRef<string | null>(null);
@@ -106,11 +99,6 @@ export function SiteNavigation() {
     };
   }, []);
 
-  const dismissPromo = () => {
-    setPromoClosed(true);
-    sessionStorage.setItem('promo-dismissed', '1');
-  };
-
   useEffect(() => {
     if (!isOpen) return;
     menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
@@ -126,17 +114,7 @@ export function SiteNavigation() {
 
   return (
     <>
-      {promoOpen && (
-        <div className="promo">
-          <p className="promo-main">
-            <span className="promo-text"><b>Joie Official</b> <span>is live, my latest freelance client website</span></span>
-            <span className="promo-pill">New</span>
-            <a className="promo-cta" href="https://joieofficial.com/" target="_blank" rel="noopener noreferrer">Visit site →</a>
-          </p>
-          <button className="promo-dismiss" type="button" aria-label="Dismiss announcement" onClick={dismissPromo}>×</button>
-        </div>
-      )}
-      <header className="site-header" data-scrolled={isScrolled} data-promo={promoOpen}>
+      <header className="site-header" data-scrolled={isScrolled}>
         <div className="glass glass-brand">
           <a className="brand" href="#home" aria-label={`${identity.name} — home`} onClick={(event) => handleNavigationClick(event, 'home')}>
             <span className="brand-mark" aria-hidden="true">EV</span>

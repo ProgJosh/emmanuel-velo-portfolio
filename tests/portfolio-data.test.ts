@@ -25,7 +25,7 @@ describe('portfolio data integrity', () => {
   });
 
   it('leads with the Joie Official client website and never links its private repository', () => {
-    expect(projects[0]).toMatchObject({ id: 'joie-official', liveUrl: 'https://joieofficial.com/', engagement: 'Freelance client project' });
+    expect(projects[0]).toMatchObject({ id: 'joie-official', liveUrl: 'https://joieofficial.com/', engagement: 'Client project' });
     expect(projects[0].sourceUrl).toBeUndefined();
     expect(projects[0].status).toMatch(/payment setup/);
   });

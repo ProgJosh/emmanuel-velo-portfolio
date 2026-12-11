@@ -6,7 +6,6 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   Code2,
-  Globe,
   Mail,
   MessageCircle,
   PhoneCall,
@@ -23,8 +22,8 @@ import { SnapshotCard } from '@/components/snapshot-card';
 import { TechnologyList } from '@/components/technology-list';
 import { identity, navigation, projects, publicAsset, skillGroups } from '@/lib/portfolio-data';
 
-const latest = projects[0];
-const latestUrl = latest.liveUrl!;
+const latestUrl = projects.find((project) => project.id === 'joie-official')!.liveUrl!;
+const playable = projects.find((project) => project.id === 'bakesmart2d')!;
 const logos = skillGroups.flatMap((group) => group.skills).filter((skill) => skill.icon);
 const wallNames = ['React', 'TypeScript', 'Next.js', 'NestJS', 'Laravel', 'PHP', 'Node.js', 'PostgreSQL', 'MySQL', 'Tailwind CSS', 'Docker', 'Vite'];
 const wall = wallNames.flatMap((name) => logos.filter((skill) => skill.name === name));
@@ -64,10 +63,9 @@ export default function Home() {
               <p className="hero-intro blur-in" style={{ '--d': '160ms' } as CSSProperties}>I’m <b>{identity.name}</b> from {identity.location}. I design and develop reliable digital products that combine thoughtful user experience, maintainable code, and practical business functionality.</p>
               <div className="hero-actions blur-in" style={{ '--d': '240ms' } as CSSProperties}>
                 <a className="button button-primary" href="#projects">View my work <ArrowDownRight aria-hidden="true" /></a>
-                <a className="button button-store" href={latestUrl} target="_blank" rel="noopener noreferrer"><Globe aria-hidden="true" /><span><small>Latest client site</small>joieofficial.com</span></a>
+                <a className="button button-soft" href={identity.resume} download>Download résumé <ArrowDownRight aria-hidden="true" /></a>
               </div>
               <div className="hero-links blur-in" style={{ '--d': '300ms' } as CSSProperties} aria-label="Professional links">
-                <a href={identity.resume} download>Résumé <ArrowDownRight aria-hidden="true" /></a>
                 <a href={identity.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
                 <a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
                 <CalendlyLink>Book a call <CalendarDays aria-hidden="true" /></CalendlyLink>
@@ -102,9 +100,9 @@ export default function Home() {
               </div>
 
               <div className="float-card float-dark blur-in" style={{ '--d': '420ms' } as CSSProperties}>
-                <p className="float-title">Latest freelance website, live</p>
-                <p className="float-mono">{'joieofficial.com   ✓ live\ndress rental       Antipolo\nReact · Hono       Supabase\nrole               full-stack'}</p>
-                <a className="circle-link" href="#latest-work">See what I built <span aria-hidden="true">→</span></a>
+                <p className="float-title">Profile at a glance</p>
+                <p className="float-mono">{`role               ${identity.role}\nbased in           Lubao, PH · GMT+8\navailability       open to roles\nfocus              web apps & systems`}</p>
+                <a className="circle-link" href="#about">Read the background <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -141,36 +139,6 @@ export default function Home() {
             </dl>
           </section>
 
-          <section className="wrap card feature-split" id="latest-work" aria-labelledby="latest-title" data-reveal>
-            <div className="feature-copy">
-              <p className="badge">Latest freelance project · {latest.experiencePeriod}</p>
-              <h2 id="latest-title">{latest.name}, <em>dress rentals online</em></h2>
-              <p className="live-line"><span className="live-dot" aria-hidden="true" />Live at joieofficial.com</p>
-              <p>{latest.summary} I built it end to end; online ordering opens once the shop’s payment setup is complete.</p>
-              <ul className="chips" aria-label="Technology stack">{latest.technologies.map((item) => <li key={item}>{item}</li>)}</ul>
-              <div className="button-row">
-                <a className="button button-primary" href={latestUrl} target="_blank" rel="noopener noreferrer">Visit joieofficial.com <ArrowUpRight aria-hidden="true" /></a>
-                <a className="button button-soft" href="#projects">Project details <ArrowDownRight aria-hidden="true" /></a>
-              </div>
-            </div>
-            <div className="feature-media">
-              <Image src={latest.detailImage!.src} alt={latest.detailImage!.alt} fill sizes="(max-width: 960px) 100vw, 620px" />
-            </div>
-          </section>
-
-          <section className="wrap card feedback-card" id="client-feedback" aria-labelledby="feedback-title" data-reveal>
-            <p className="eyebrow">Client feedback</p>
-            <h2 id="feedback-title">What my latest client <mark>said</mark></h2>
-            <figure className="quote-card">
-              <span className="quote-mark" aria-hidden="true">“</span>
-              <blockquote>
-                <p lang="fil">Thank u so much po sir, dami ko chinat nung una about website, buti kayo napili ko. Natuwa ako lagi po ako nakakakuha update sa inyo, bilis din po natapos ng web. Reco ko po kayo soon sa mga mag-aask sakin. 🙏</p>
-                <p className="quote-translation"><span>In English</span>Thank you so much, sir. I messaged a lot of people about a website at first, and I’m glad I chose you. I was happy that I always got updates from you, and the website was finished quickly too. I’ll recommend you to people who ask me.</p>
-              </blockquote>
-              <figcaption><span className="quote-av" aria-hidden="true">J</span><span><strong>Joie Official</strong>Dress rental client · Antipolo · name kept private</span></figcaption>
-            </figure>
-          </section>
-
           <section className="wrap projects-section" id="projects" aria-labelledby="projects-title">
             <div className="section-header" data-reveal>
               <h2 id="projects-title">Projects designed around the <mark>work people do</mark></h2>
@@ -182,7 +150,6 @@ export default function Home() {
           </section>
 
           <section className="wrap card steps-card" aria-labelledby="steps-title" data-reveal>
-            <Image className="band" src={publicAsset('/project-images/joie-how.webp')} alt="Joie Official How to Rent page with a gallery of models wearing rental dresses" width={1440} height={900} />
             <h2 id="steps-title">How I take a feature<br /> to done, in 3 steps:</h2>
             <ol className="steps">
               <li><span className="dot">1</span><p><b>Understand.</b> Define the users, the problem, and what “working” means.</p></li>
@@ -220,24 +187,24 @@ export default function Home() {
 
           <section className="wrap proof" aria-labelledby="proof-title">
             <div className="section-header">
-              <h2 id="proof-title">Want proof?<br /> Open the live site.</h2>
+              <h2 id="proof-title">Want proof?<br /> Play a shipped build.</h2>
             </div>
             <div className="tilt-stage" data-reveal>
               <SnapshotCard>
                 <div className="tilt-frame">
-                  <span className="tilt-top">Joie</span>
-                  <span className="tilt-kicker">Freelance project snapshot</span>
-                  <p className="tilt-name">{latest.name}</p>
-                  <p>A dress-rental website with <b>date availability</b>, customer accounts, and an <b>owner dashboard</b>.</p>
+                  <span className="tilt-top">Bake</span>
+                  <span className="tilt-kicker">Client project snapshot</span>
+                  <p className="tilt-name">{playable.name}</p>
+                  <p>A Unity story game with <b>seven chapters</b>, 17 replayable mini-games, and a <b>real-time oven bake</b>.</p>
                   <div className="tilt-foot">
-                    <p><span>My role</span><b>Full-stack developer</b></p>
-                    <p><span>Started</span><b>Dec 2026</b></p>
-                    <p><span>Visit</span><b>joieofficial.com</b></p>
+                    <p><span>My role</span><b>Game developer</b></p>
+                    <p><span>Delivered</span><b>v1.0, Windows and Android</b></p>
+                    <p><span>Try it</span><b>playable web demo</b></p>
                   </div>
                 </div>
               </SnapshotCard>
             </div>
-            <p className="proof-action"><a className="button button-soft" href={latestUrl} target="_blank" rel="noopener noreferrer">Visit the live website <ArrowUpRight aria-hidden="true" /></a></p>
+            <p className="proof-action"><a className="button button-soft" href={playable.liveUrl} target="_blank" rel="noopener noreferrer">Play the web demo <ArrowUpRight aria-hidden="true" /></a></p>
           </section>
 
           <section className="wrap contact-section" id="contact" aria-labelledby="contact-title">

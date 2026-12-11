@@ -17,6 +17,15 @@ import { projects, type Project } from '@/lib/portfolio-data';
 const filters = ['All', 'Commerce', 'Business systems', 'Cross-platform'] as const;
 type ProjectFilter = (typeof filters)[number];
 
+function EngagementBadge({ project }: { project: Project }) {
+  if (!project.engagement) return null;
+  return (
+    <span className="project-engagement" data-kind={project.engagement === 'Client project' ? 'client' : 'personal'}>
+      {project.engagement}
+    </span>
+  );
+}
+
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="project-links">
@@ -188,6 +197,7 @@ export function ProjectShowcase() {
               sizes="580px"
               style={{ objectFit: 'cover', objectPosition: activeProject.imagePosition }}
             />
+            <EngagementBadge project={activeProject} />
             <span className="project-status">{activeProject.status}</span>
           </div>
           <div className="orbit-project-copy">
@@ -212,6 +222,7 @@ export function ProjectShowcase() {
           <article className="project-card" key={project.id}>
             <div className="project-card-media">
               <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 720px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: project.imagePosition }} />
+              <EngagementBadge project={project} />
             </div>
             <div className="project-card-copy">
               <p className="project-category">{project.category}</p>

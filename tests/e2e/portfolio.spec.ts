@@ -102,7 +102,8 @@ test('Joie Official leads the projects as the latest freelance client work', asy
   await expect(dialog.getByRole('heading', { name: 'Joie Official', exact: true })).toBeVisible();
   await expect(dialog).toContainText('payment setup');
   await page.getByRole('button', { name: 'Close' }).click();
-  await expect(page.locator('#latest-work').getByRole('link', { name: /joieofficial\.com|Visit/ }).first()).toHaveAttribute('href', 'https://joieofficial.com/');
+  await expect(page.locator('#latest-work')).toHaveCount(0);
+  await expect(card.locator('.project-engagement')).toHaveText('Client project');
 });
 
 test('BakeSmart 2D keeps its prototype source and live demo', async ({ page }) => {
@@ -118,22 +119,18 @@ test('BakeSmart 2D keeps its prototype source and live demo', async ({ page }) =
   await page.getByRole('button', { name: 'Close' }).click();
 });
 
-test('announcement links to Joie Official and stays dismissed for the visit', async ({ page }) => {
-  const promo = page.locator('.promo');
-  await expect(promo.getByRole('link', { name: /Visit site/ })).toHaveAttribute('href', 'https://joieofficial.com/');
-  await promo.getByRole('button', { name: 'Dismiss announcement' }).click();
-  await expect(promo).toHaveCount(0);
-  await page.reload();
-  await page.waitForLoadState('networkidle');
-  await expect(promo).toHaveCount(0);
+test('every project says whether it was client or personal work', async ({ page }) => {
+  await expect(page.locator('.promo')).toHaveCount(0);
+  await page.locator('#projects').scrollIntoViewIfNeeded();
+  const badges = page.locator('.project-grid .project-engagement');
+  await expect(badges).toHaveCount(8);
+  await expect(badges.filter({ hasText: 'Client project' })).toHaveCount(2);
 });
 
-test('latest client feedback shows the message and an English translation', async ({ page }) => {
-  const section = page.locator('#client-feedback');
-  await section.scrollIntoViewIfNeeded();
-  await expect(section.locator('blockquote')).toContainText('Thank u so much po sir');
-  await expect(section).toContainText('I’ll recommend you');
-  await expect(section.locator('img')).toHaveCount(0);
+test('the page carries no client testimonial and no chat widget', async ({ page }) => {
+  await expect(page.locator('#client-feedback')).toHaveCount(0);
+  await expect(page.locator('.quote-card')).toHaveCount(0);
+  await expect(page.locator('.assistant, .assistant-launcher')).toHaveCount(0);
 });
 
 test('contact section offers direct, usable links', async ({ page }) => {
