@@ -129,6 +129,9 @@ test('every project says whether it was client or personal work', async ({ page 
   await expect(badges).toHaveCount(9);
   await expect(badges.filter({ hasText: 'Client project' })).toHaveCount(2);
   await expect(badges.filter({ hasText: 'Capstone project' })).toHaveCount(1);
+  // The experience list names the capstone too, matching the freelance site's timeline.
+  const capstone = page.locator('.project-experience article').filter({ hasText: 'Properties Management Portal' });
+  await expect(capstone.locator('.case-label')).toHaveText('Jun 2024 – Sep 2026 · Capstone project');
 });
 
 test('the page carries no client testimonial and no chat widget', async ({ page }) => {
