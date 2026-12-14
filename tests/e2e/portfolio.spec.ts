@@ -134,6 +134,32 @@ test('every project says whether it was client or personal work', async ({ page 
   await expect(capstone.locator('.case-label')).toHaveText('Jun 2024 – Sep 2026 · Capstone project');
 });
 
+test('the experience section hides the older projects behind a toggle', async ({ page }) => {
+  await page.locator('.project-experience').scrollIntoViewIfNeeded();
+  const entries = page.locator('#project-experience-list article');
+  const dated = projects.filter((project) => project.experiencePeriod);
+  expect(dated).toHaveLength(projects.length); // every project carries its dates
+
+  await expect(entries).toHaveCount(4);
+  const toggle = page.locator('[aria-controls="project-experience-list"]');
+  await expect(toggle).toHaveText(`Show ${projects.length - 4} more projects`);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+  await toggle.click();
+  await expect(entries).toHaveCount(projects.length);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toHaveText('Show fewer projects');
+  // Each revealed entry still names its period and origin.
+  for (const project of dated) {
+    await expect(entries.filter({ hasText: project.name }).first().locator('.case-label'))
+      .toHaveText(`${project.experiencePeriod} · ${project.engagement}`);
+  }
+
+  await toggle.click();
+  await expect(entries).toHaveCount(4);
+  await expect(toggle).toBeInViewport(); // collapsing must not strand the reader further down
+});
+
 test('the page carries no client testimonial and no chat widget', async ({ page }) => {
   await expect(page.locator('#client-feedback')).toHaveCount(0);
   await expect(page.locator('.quote-card')).toHaveCount(0);

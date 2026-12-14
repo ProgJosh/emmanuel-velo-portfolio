@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { type CSSProperties, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Code2, Maximize2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -14,6 +14,8 @@ import {
 } from '@/components/ui/dialog';
 import { projects, type Project } from '@/lib/portfolio-data';
 
+// Shown before the toggle is opened; every other dated project sits behind it.
+const FEATURED_EXPERIENCE = ['joie-official', 'bakesmart2d', 'fleetora', 'properties-portal'];
 const filters = ['All', 'Commerce', 'Business systems', 'Cross-platform'] as const;
 type ProjectFilter = (typeof filters)[number];
 
@@ -120,6 +122,12 @@ export function ProjectShowcase() {
   const [filter, setFilter] = useState<ProjectFilter>('All');
   const [activeId, setActiveId] = useState(projects[0].id);
   const [detailProject, setDetailProject] = useState<Project | null>(null);
+  const [showAllExperience, setShowAllExperience] = useState(false);
+  const dated = projects.filter((project) => project.experiencePeriod);
+  const featured = dated.filter((project) => FEATURED_EXPERIENCE.includes(project.id));
+  const others = dated.filter((project) => !FEATURED_EXPERIENCE.includes(project.id));
+  const visibleExperience = showAllExperience ? [...featured, ...others] : featured;
+  const hiddenExperience = others.length;
 
   const visibleProjects = useMemo(
     () => (filter === 'All' ? projects : projects.filter((project) => project.filter === filter)),
@@ -239,14 +247,34 @@ export function ProjectShowcase() {
 
       <section className="project-experience" aria-labelledby="project-experience-title">
         <h3 id="project-experience-title">Freelance and project experience</h3>
-        {projects.filter((project) => project.experiencePeriod).map((project) => (
-          <article key={project.id}>
-            <p className="case-label">{project.experiencePeriod} · {project.engagement}</p>
-            <h4>{project.name}</h4>
-            <p>{project.role}. {project.status}.</p>
-            <ProjectLinks project={project} />
-          </article>
-        ))}
+        <div id="project-experience-list">
+          {visibleExperience.map((project) => (
+            <article key={project.id}>
+              <p className="case-label">{project.experiencePeriod} · {project.engagement}</p>
+              <h4>{project.name}</h4>
+              <p>{project.role}. {project.status}.</p>
+              <ProjectLinks project={project} />
+            </article>
+          ))}
+        </div>
+        {hiddenExperience > 0 && (
+          <button
+            type="button"
+            className="experience-toggle"
+            onClick={(event) => {
+              const button = event.currentTarget;
+              setShowAllExperience(!showAllExperience);
+              // Collapsing removes entries above the button, which would leave the reader
+              // somewhere past the section. Bring the button back once the list has shrunk.
+              if (showAllExperience) requestAnimationFrame(() => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            }}
+            aria-expanded={showAllExperience}
+            aria-controls="project-experience-list"
+          >
+            {showAllExperience ? 'Show fewer projects' : `Show ${hiddenExperience} more projects`}
+            <ChevronDown aria-hidden="true" />
+          </button>
+        )}
       </section>
 
       <Dialog open={Boolean(detailProject)} onOpenChange={(open) => !open && setDetailProject(null)}>

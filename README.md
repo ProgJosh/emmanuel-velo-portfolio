@@ -6,7 +6,7 @@ A professional, responsive portfolio for Emmanuel Josh Velo, presenting verified
 
 - Floating desktop and mobile navigation with active-section state, a dismissible announcement for the latest client site, and a fixed contact dock
 - Responsive hero, about, latest freelance project, client feedback, selected projects, technical skills, contact, and footer sections
-- Nine evidence-based case studies, led by the Joie Official client website (https://joieofficial.com/)
+- Nine evidence-based case studies, led by the Joie Official client website (<https://joieofficial.com/>)
 - Light and dark themes, with Inter loaded from Google Fonts and a system font fallback
 - Local technology logos with readable names and repository evidence, matching the freelance portfolio
 - Desktop orbital project explorer with a conventional responsive grid fallback
