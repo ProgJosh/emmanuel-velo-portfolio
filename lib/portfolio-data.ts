@@ -367,7 +367,7 @@ export const projects: Project[] = [
     engagement: 'Capstone project',
     image: publicAsset('/project-images/properties-portal.jpg'),
     imageAlt: 'Properties Management Portal showing rental search and apartment listing cards',
-    liveUrl: 'https://properties-management-portal.vercel.app/',
+    liveUrl: 'https://properties-management-portal.joshua27emmanuel30.workers.dev/',
     sourceUrl: 'https://github.com/ProgJosh/Properties-Management-Portal',
     targetUsers: 'Prospective tenants, property owners, and rental administrators',
     responsibilities: ['Implemented public and role-based screens', 'Modeled booking and property relationships', 'Built management workflows', 'Integrated configured payment services'],
