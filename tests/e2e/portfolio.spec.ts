@@ -124,9 +124,9 @@ test('every project says whether it was client or personal work', async ({ page 
   await page.locator('#projects').scrollIntoViewIfNeeded();
   // On desktop the orbit is what shows, so each name button carries its origin too.
   await expect(page.locator('.orbit-selector').filter({ hasText: 'Properties Management Portal' })).toContainText('Capstone project');
-  await expect(page.locator('.orbit-selector small')).toHaveCount(10);
+  await expect(page.locator('.orbit-selector small')).toHaveCount(11);
   const badges = page.locator('.project-grid .project-engagement');
-  await expect(badges).toHaveCount(10);
+  await expect(badges).toHaveCount(11);
   await expect(badges.filter({ hasText: 'Client project' })).toHaveCount(2);
   await expect(badges.filter({ hasText: 'Capstone project' })).toHaveCount(1);
   // The experience list names the capstone too, matching the freelance site's timeline.
