@@ -266,10 +266,10 @@ export const projects: Project[] = [
     imagePosition: 'center top',
     detailImage: { src: publicAsset('/projects/dulang-orders.webp'), alt: 'Staff orders board with sample orders in New, Cooking, Ready and Out for delivery columns' },
     targetUsers: 'Restaurants that take their own delivery, pickup and table requests',
-    responsibilities: ['Built the public pages with Astro and React', 'Built the reservations API with table availability checks', 'Built the staff today, orders, reservations and menu screens', 'Checked Cloudflare Access sign-in on the server for staff requests'],
+    responsibilities: ['Built the public pages with Astro and React', 'Built the reservations API with table availability checks', 'Built the staff today, orders, reservations and menu screens', 'Checked Cloudflare Access sign-in on the server for staff requests', 'Added a Cloudflare Turnstile spam check to the order and reservation forms'],
     decisions: ['Always take prices from the database, never from the browser', 'Keep names, addresses and mobile numbers out of the public order tracking', 'Label the restaurant as fictional sample content'],
-    testing: 'Vitest covers order, reservation, menu and sign-in rules. The public pages and the staff orders and reservations screens were checked in a headless browser at desktop and phone widths.',
-    outcome: 'Ordering, tracking, reservations and four staff screens work locally, and a sample copy is online with the staff screens locked. An allergy note at checkout, order cancellation and spam protection are still to come.',
+    testing: 'Vitest covers order, reservation, menu, sign-in and spam-check rules. The public pages and the staff orders and reservations screens were checked in a headless browser at desktop and phone widths.',
+    outcome: 'Ordering, tracking, reservations and four staff screens work locally, and a sample copy is online with the staff screens locked. An allergy note at checkout and order cancellation are still to come.',
     lessons: 'When two people can act at once, the check and the change need to happen in one step.',
   },
   {
