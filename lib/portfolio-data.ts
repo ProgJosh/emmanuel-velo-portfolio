@@ -152,7 +152,7 @@ export const projects: Project[] = [
     engagement: 'Client project',
     image: publicAsset('/project-images/bakesmart2d-oven.webp'),
     imageAlt: 'BakeSmart 2D oven mini-game with a tray of golden pandesal, temperature controls, and a recipe card checklist',
-    liveUrl: 'https://joshvelo.vercel.app/play/bakesmart/',
+    liveUrl: 'https://www.joshvelo.com/play/bakesmart/',
     sourceUrl: 'https://github.com/ProgJosh/BakeSmart2D',
     sourceLabel: 'Prototype source',
     targetUsers: 'Students learning bread-making on shared laptops and Android phones',

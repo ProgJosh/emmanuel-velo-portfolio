@@ -155,12 +155,6 @@
           "icon": "/tech/cloudflare.svg",
           "evidence": "Vertex Legacy",
           "sourceUrl": "https://github.com/ProgJosh/Vertex-Legacy"
-        },
-        {
-          "name": "Vercel",
-          "icon": "/tech/vercel.svg",
-          "evidence": "Freelance portfolio",
-          "sourceUrl": "https://github.com/ProgJosh/Portfolio"
         }
       ]
     }

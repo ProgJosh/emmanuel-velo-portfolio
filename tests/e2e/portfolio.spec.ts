@@ -115,7 +115,7 @@ test('BakeSmart 2D keeps its prototype source and live demo', async ({ page }) =
   await expect(dialog.getByRole('heading', { name: 'BakeSmart 2D', exact: true })).toBeVisible();
   await expect(dialog).toContainText('Completed v1.0');
   await expect(dialog.getByRole('link', { name: /Prototype source/ })).toHaveAttribute('href', 'https://github.com/ProgJosh/BakeSmart2D');
-  await expect(dialog.getByRole('link', { name: /Live demo/ })).toHaveAttribute('href', 'https://joshvelo.vercel.app/play/bakesmart/');
+  await expect(dialog.getByRole('link', { name: /Live demo/ })).toHaveAttribute('href', 'https://www.joshvelo.com/play/bakesmart/');
   await page.getByRole('button', { name: 'Close' }).click();
 });
 
