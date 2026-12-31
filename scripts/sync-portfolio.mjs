@@ -12,72 +12,34 @@ const required = (value, label) => {
   if (!value) throw new Error(`Cannot sync: missing ${label}. Review the freelance HTML structure.`);
   return value;
 };
-const repositories = {
-  "Alumni's Gallery.html": 'Alumni-s-Gallery',
-  'Alder-and-Tide.html': 'Booking-System',
-  'Inventory-Management-System.html': 'Inventory-Management-System',
-  'properties-management-portal.html': 'Properties-Management-Portal',
-  'Diwa-Habi.html': 'Diwa-Habi',
-  'Vertex-Legacy.html': 'Vertex-Legacy',
-};
-
 // Import presentation facts only. Corporate case studies remain reviewed, authored content.
 const html = await readFile(join(source, 'index.html'), 'utf8');
-const snapshot = { projects: {}, technologyGroups: [] };
+const snapshot = { projects: {} };
 const assets = [];
+const destination = join(root, 'lib', 'freelance-snapshot.json');
+const existing = await readFile(destination, 'utf8').catch(() => '');
+const previous = JSON.parse(existing || '{}');
 for (const id of ['alumni', 'alder']) {
-  const card = required(html.match(new RegExp(`<article[^>]*data-project-id="${id}"[^>]*>([\\s\\S]*?)<\\/article>`))?.[1], `${id} project card`);
-  const imageTag = required(card.match(/<img\b[^>]*>/)?.[0], `${id} screenshot`);
+  // The freelance page shows each project on its "desk": a screenshot and a note with the demo link.
+  const item = required(html.match(new RegExp(`<article class="desk-item" id="desk-${id}"[^>]*>([\\s\\S]*?)<\\/article>`))?.[1], `${id} desk entry`);
+  const imageTag = required(item.match(/<div class="laptop">(<img\b[^>]*>)/)?.[1], `${id} screenshot`);
   const image = basename(required(imageTag.match(/src="assets\/optimized\/([^"/]+)"/)?.[1], `${id} image path`));
-  const liveUrl = required(card.match(/href="(https:[^"]+)"[^>]*>Live demo/)?.[1], `${id} live demo`);
-  if (!liveUrl.startsWith('https://')) throw new Error('Live links must use HTTPS.');
+  const liveUrl = required(item.match(/<div class="desk-note">[\s\S]*?<a href="(https:[^"]+)"/)?.[1], `${id} live demo`);
+  // The desk's image descriptions are short, so keep the fuller one while the screenshot is the same.
+  const before = previous.projects?.[id];
   snapshot.projects[id] = {
-    name: plain(required(card.match(/<h3>(.*?)<\/h3>/)?.[1], `${id} name`)),
+    name: plain(required(item.match(/<h3>(.*?)<\/h3>/)?.[1], `${id} name`)),
     image: `/project-images/${image}`,
-    imageAlt: decode(required(imageTag.match(/alt="([^"]+)"/)?.[1], `${id} image description`)),
+    imageAlt: before?.image === `/project-images/${image}` ? before.imageAlt
+      : decode(required(imageTag.match(/alt="([^"]+)"/)?.[1], `${id} image description`)),
     liveUrl: decode(liveUrl),
   };
   assets.push([join(source, 'assets', 'optimized', image), join(root, 'public', 'project-images', image)]);
 }
 
-for (const match of html.matchAll(/<div class="technology-group"[^>]*>([\s\S]*?)<\/ul>/g)) {
-  const block = match[1];
-  const title = plain(required(block.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1], 'technology group title'));
-  const description = plain(required(block.match(/<h3[^>]*>.*?<\/h3><p>(.*?)<\/p>/)?.[1], `${title} description`));
-  const skills = [];
-  for (const item of block.matchAll(/<a class="technology-card" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
-    const [, href, attributes, content] = item;
-    const icon = basename(required(content.match(/src="assets\/tech\/([^"/]+\.svg)"/)?.[1], 'technology icon'));
-    const iconSource = join(source, 'assets', 'tech', icon);
-    const svg = await readFile(iconSource, 'utf8');
-    if (/<script|<foreignObject|\bon\w+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg)) throw new Error(`Unsafe SVG: ${icon}`);
-    const repo = repositories[basename(decode(href))];
-    if (!repo && !href.startsWith('https://github.com/ProgJosh') && !href.startsWith('#')) {
-      throw new Error(`Add a verified repository mapping before syncing ${href}.`);
-    }
-    const sourceUrl = repo ? `https://github.com/ProgJosh/${repo}`
-      : href.startsWith('https://github.com/') ? href
-        : 'https://github.com/ProgJosh/Portfolio';
-    // Each card names its evidence in the accessible label: "Technology — Evidence".
-    const name = plain(required(content.match(/<strong>(.*?)<\/strong>/)?.[1], 'technology name'));
-    const label = decode(required(attributes.match(/aria-label="([^"]+)"/)?.[1], `${name} label`));
-    const evidence = required(label.split(' — ')[1]?.trim(), `${name} evidence`);
-    skills.push({
-      name,
-      icon: `/tech/${icon}`,
-      evidence: evidence.replace(/^This portfolio$/, 'Freelance portfolio'),
-      sourceUrl,
-    });
-    assets.push([iconSource, join(root, 'public', 'tech', icon)]);
-  }
-  if (!skills.length) throw new Error(`No technologies found for ${title}.`);
-  snapshot.technologyGroups.push({ title, description, skills });
-}
-if (!snapshot.technologyGroups.length) throw new Error('No technology groups found.');
-assets.push([join(source, 'assets', 'tech', 'LICENSE.devicon'), join(root, 'public', 'tech', 'LICENSE.devicon')]);
+// Only projects are synced. Everything else in the snapshot belongs to this site and is edited here.
+snapshot.technologyGroups = previous.technologyGroups ?? [];
 const output = `${JSON.stringify(snapshot, null, 2)}\n`;
-const destination = join(root, 'lib', 'freelance-snapshot.json');
-const existing = await readFile(destination, 'utf8').catch(() => '');
 if (check) {
   if (existing !== output) throw new Error('Portfolio content is out of sync. Run npm run sync:portfolio and review the changes.');
   for (const [from, to] of assets) {
@@ -85,12 +47,12 @@ if (check) {
     const copied = await readFile(to).catch(() => Buffer.alloc(0));
     if (!original.equals(copied)) throw new Error(`Asset is out of sync: ${to}`);
   }
-  console.log('Recent projects, technology groups, and assets match the freelance portfolio.');
+  console.log('Recent projects and their screenshots match the freelance portfolio.');
 } else {
   for (const [from, to] of assets) {
     await mkdir(dirname(to), { recursive: true });
     await copyFile(from, to);
   }
   if (existing !== output) await writeFile(destination, output);
-  console.log(`Synced 2 recent projects, ${snapshot.technologyGroups.reduce((sum, group) => sum + group.skills.length, 0)} technologies, and ${assets.length} assets. Review case-study copy separately before publishing.`);
+  console.log(`Synced 2 recent projects and ${assets.length} screenshots. Review case-study copy separately before publishing.`);
 }
